@@ -417,20 +417,16 @@ em { font-weight: 560; }
 
 .site-footer { padding: 29px 0 calc(145px + env(safe-area-inset-bottom)); background: #153726; color: #efeee0; font-size: 14px; }
 .footer-main { display: grid; gap: 20px; }
-.footer-brand { display: flex; align-items: center; gap: 12px; }
-.site-footer .brand-logo { width: 85px; background: #fffaf0; border-radius: 5px; padding: 6px; }
-.footer-brand .brand-logo { flex: none; }
+.site-footer .brand-logo { display: block; width: 85px; background: #fffaf0; border-radius: 5px; padding: 6px; }
 .footer-tagline { color: var(--soft-gold); font-weight: 800; }
-.footer-certificate { min-height: 44px; display: inline-flex; align-items: center; gap: 5px; text-align: left; font-size: 13px; line-height: 1.3; }
-.footer-certificate svg { flex: none; }
-.footer-certificate, .footer-credit a { color: var(--soft-gold); }
-.footer-certificate span, .site-footer .footer-credit a {
+.site-footer .footer-credit a {
+  color: var(--soft-gold);
   text-decoration: underline;
   text-decoration-color: transparent;
   text-underline-offset: 3px;
   transition: text-decoration-color .2s ease;
 }
-.footer-certificate:is(:hover, :focus-visible) span, .site-footer .footer-credit a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.site-footer .footer-credit a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 .site-footer address { display: grid; font-style: normal; gap: 4px; }
 .site-footer address a:hover, .policy-links button:hover { text-decoration: underline; text-underline-offset: 3px; }
 .policy-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }

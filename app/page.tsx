@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import {
-  ArrowDown, ArrowRight, BookOpen, CalendarDays, Check, Clock3, CreditCard, FileBadge, Gift, Link2, LockKeyhole,
+  ArrowDown, ArrowRight, BookOpen, CalendarDays, Check, Clock3, CreditCard, Gift, Link2, LockKeyhole,
   MessageCircle, NotebookPen, PackageCheck, Pencil, PencilLine, Search, ShieldCheck, Smile, Sparkles, Truck, ZoomIn,
 } from 'lucide-react'
 import { Announcement, Carousel, LandingDialogs, Policies, StickyBuy, Walkthrough, ZoomImage } from '@/components/landing-controls'
@@ -249,13 +249,7 @@ export default function Home() {
     <footer id="footer" className="site-footer"><div className="shell">
       <div className="footer-main">
         <div>
-          <div className="footer-brand">
-            <Logo />
-            <button type="button" className="footer-certificate" data-dialog="copyright-certificate" aria-controls="copyright-certificate" aria-haspopup="dialog">
-              <FileBadge size={16} strokeWidth={1.65} aria-hidden />
-              <span>Copyright Certificate</span>
-            </button>
-          </div>
+          <Logo />
           <p className="footer-tagline">Make Writing Easy</p>
         </div>
         <address><span>Customer care: <a href={`tel:+91${careNumber}`}>{careNumber}</a></span><a href={`mailto:${email}`}>{email}</a><span>writeasybook.com</span>{config.sellerName && config.businessAddress && <span>Seller: {config.sellerName}, {config.businessAddress}</span>}</address>
