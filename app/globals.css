@@ -403,7 +403,7 @@ em { font-weight: 560; }
   .split { grid-template-columns: 1fr 1fr; align-items: center; }
   .buy-button { width: min(100%, 295px); }
   .purchase-offer { display: inline-flex; width: min(100%, 342px); flex-flow: row wrap; justify-content: center; gap: 9px 14px; }
-  .purchase-button { width: auto; flex: 1 0 185px; }
+  .purchase-button { width: auto; min-width: 0; flex: 1 0 185px; padding-inline: 6px; }
   .purchase-shipping { flex-basis: 100%; }
   .hero { --hero-logo-width: 112.8px; padding-block-end: clamp(39px, 6vw, 82px); }
   .hero-grid { grid-template-columns: 1.13fr .94fr; grid-template-rows: auto auto 1fr; column-gap: 30px; grid-template-areas: 'logo art' 'copy art' 'buy art'; }
