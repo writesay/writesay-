@@ -1,0 +1,158 @@
+.gallery {
+  --page-gap: 22px;
+  min-width: 0;
+}
+
+.viewport {
+  container-type: inline-size;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scroll-snap-type: x mandatory;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  padding-block: 3px 12px;
+}
+
+.strip {
+  display: flex;
+  flex: none;
+  gap: var(--page-gap);
+}
+
+.copy, .controls { display: none; }
+
+.gallery[data-workbook-enhanced] .viewport {
+  overflow: clip;
+  scroll-snap-type: none;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
+.gallery[data-workbook-enhanced] .strip { padding-inline-end: var(--page-gap); }
+.gallery[data-workbook-enhanced] .copy { display: flex; }
+
+.gallery[data-workbook-enhanced] .track {
+  animation: workbook-marquee calc(var(--workbook-pages) * 11s) linear infinite paused;
+}
+
+.gallery[data-workbook-enhanced]:not([data-workbook-paused]) .track { animation-play-state: running; }
+
+@keyframes workbook-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.sheet {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 100cqw;
+  aspect-ratio: 5 / 7;
+  padding: 5px;
+  border: 1px solid #ded6bf;
+  border-radius: 3px;
+  background: #fffdf7;
+  box-shadow: 0 5px 10px #43381e20;
+  cursor: zoom-in;
+  scroll-snap-align: start;
+}
+
+.sheet:focus-visible { outline-offset: -4px; }
+.sheet img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.gallery[data-workbook-dragging] .viewport, .gallery[data-workbook-dragging] .sheet { cursor: grabbing; }
+
+.magnifier {
+  position: absolute;
+  inset: auto 9px 9px auto;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--green);
+  box-shadow: 0 2px 9px #172a3d30;
+}
+
+.gallery[data-workbook-enhanced] .controls {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.motionControl {
+  position: absolute;
+  inset-inline-start: 0;
+  min-height: 44px;
+  padding-inline: 4px;
+  color: var(--green);
+  clip-path: inset(50%);
+  pointer-events: none;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.motionControl:focus-visible,
+.gallery[data-workbook-options] .motionControl,
+.gallery[data-workbook-stopped] .motionControl { clip-path: none; pointer-events: auto; }
+
+.preview {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  border: 0;
+  background: #153726;
+  color: var(--paper);
+}
+
+.preview[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; }
+.preview::backdrop { background: #153726; }
+.previewHeader, .previewControls { display: flex; align-items: center; gap: 14px; }
+.previewHeader { justify-content: space-between; }
+.previewHeader h2 { color: inherit; font: 750 clamp(15px, 2vw, 20px)/1.35 var(--body); }
+.previewControls { justify-content: center; }
+.previewControls span { min-width: 5ch; text-align: center; font-variant-numeric: tabular-nums; }
+.previewStage { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; container-type: size; min-height: 0; overflow: clip; touch-action: none; }
+.previewImage { max-width: 100cqw; max-height: 100cqh; width: auto; height: auto; object-fit: contain; user-select: none; }
+
+@media (min-width: 768px) {
+  .sheet { width: calc((100cqw - var(--page-gap)) / 2); }
+}
+
+@media (hover: hover) {
+  .controls:hover .motionControl { clip-path: none; pointer-events: auto; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sheet img { transition: transform .22s ease-out; }
+  .sheet:hover img { transform: scale(1.02); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .preview[open], .preview[open]::backdrop { animation: workbook-preview-in .2s ease-out both; }
+  .preview[open][data-workbook-closing],
+  .preview[open][data-workbook-closing]::backdrop { animation: workbook-preview-out .2s ease-in both; }
+}
+
+@keyframes workbook-preview-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes workbook-preview-out { from { opacity: 1; } to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Keep the track seekable for manual controls under the site's reduced-motion rules. */
+  .gallery[data-workbook-enhanced] .track {
+    animation-duration: calc(var(--workbook-pages) * 11s) !important;
+    animation-play-state: paused !important;
+  }
+  .motionControl { display: none; }
+}
