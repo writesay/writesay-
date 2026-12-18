@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, FileBadge, LockKeyhole, Play, X, ZoomIn } from 'lucide-react'
-import { copyrightRegistration, cover, discount, email, originalPrice, policyNames, price, workbookIsbn, type PolicyName, type SiteImage } from '@/lib/content'
+import { copyrightCertificate, copyrightRegistration, cover, discount, email, originalPrice, policyNames, price, workbookIsbn, type PolicyName, type SiteImage } from '@/lib/content'
 import { BuyButton } from './purchase-button'
 import { ResponsiveImage } from './responsive-image'
 
@@ -16,7 +16,6 @@ function Dialog({ id, name, children, className = '' }: { id: string; name: stri
 }
 
 export function LandingDialogs({ whatsapp }: { whatsapp?: string }) {
-  const certificate = '/images/copyright-certificate-redacted.webp'
   return <>
     <Dialog id="order-availability" name="Order availability">
       <LockKeyhole className="mb-4" size={29} aria-hidden />
@@ -34,9 +33,9 @@ export function LandingDialogs({ whatsapp }: { whatsapp?: string }) {
         <dt>Certificate No.</dt><dd>{copyrightRegistration}</dd>
         <dt>ISBN</dt><dd>{workbookIsbn}</dd>
       </dl>
-      <a className="certificate-scan" href={certificate} target="_blank" rel="noopener noreferrer" aria-label="View the full-size redacted certificate in a new tab">
+      <a className="certificate-scan" href={copyrightCertificate.src} target="_blank" rel="noopener noreferrer" aria-label="View the full-size redacted certificate in a new tab">
         <span className="text-link">View full-size certificate</span>
-        <ResponsiveImage src={certificate} width={850} height={1390} sizes="(min-width: 636px) 560px, calc(100vw - 76px)" alt="Copyright Office of India certificate for WritEasy Cursive Handwriting Workbook, with private fields redacted" />
+        <ResponsiveImage {...copyrightCertificate} sizes="(min-width: 636px) 560px, calc(100vw - 76px)" />
       </a>
     </Dialog>
   </>

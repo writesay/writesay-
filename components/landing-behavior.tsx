@@ -128,12 +128,16 @@ export function LandingBehavior() {
 
     const revealObserver = new IntersectionObserver((entries) => {
       for (const entry of entries) {
+        if (entry.target.hasAttribute('data-author-art')) {
+          entry.target.classList.toggle('is-moving', entry.isIntersecting)
+          continue
+        }
         if (!entry.isIntersecting) continue
         entry.target.classList.add('has-revealed')
         revealObserver.unobserve(entry.target)
       }
     }, { threshold: 0.12 })
-    if (!reducedMotion.matches) document.querySelectorAll('[data-reveal]').forEach((section) => revealObserver.observe(section))
+    if (!reducedMotion.matches) document.querySelectorAll('[data-reveal], [data-author-art], [data-stagger-art]').forEach((target) => revealObserver.observe(target))
 
     const imageObserver = new IntersectionObserver((entries) => {
       for (const entry of entries) {

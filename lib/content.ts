@@ -17,6 +17,13 @@ export type SiteImage = {
   thumbnail?: string
 }
 
+export const copyrightCertificate = {
+  src: '/images/copyright-certificate-redacted.webp',
+  width: 850,
+  height: 1390,
+  alt: 'Copyright Office of India certificate for WritEasy Cursive Handwriting Workbook, with private fields redacted',
+} satisfies SiteImage
+
 export const cover = {
   src: '/images/cover.webp', thumbnail: '/images/cover-small.webp', width: 750, height: 1020,
   alt: 'WritEasy Cursive Handwriting Workbook front cover',

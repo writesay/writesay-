@@ -2,14 +2,14 @@ import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import {
   ArrowDown, ArrowRight, BookOpen, CalendarDays, Check, Clock3, CreditCard, FileBadge, Gift, Link2, LockKeyhole,
-  MessageCircle, NotebookPen, PackageCheck, PencilLine, Search, ShieldCheck, Smile, Sparkles, Truck,
+  MessageCircle, NotebookPen, PackageCheck, Pencil, PencilLine, Search, ShieldCheck, Smile, Sparkles, Truck, ZoomIn,
 } from 'lucide-react'
 import { Announcement, Carousel, LandingDialogs, Policies, StickyBuy, Walkthrough, ZoomImage } from '@/components/landing-controls'
 import { LandingBehavior } from '@/components/landing-behavior'
 import { BuyButton } from '@/components/purchase-button'
 import { ResponsiveImage } from '@/components/responsive-image'
 import { WorkbookGallery } from '@/components/workbook-gallery'
-import { careNumber, copyrightRegistration, cover, currency, email, price, proof, questions, reviews, workbookIsbn } from '@/lib/content'
+import { careNumber, copyrightCertificate, copyrightRegistration, cover, currency, email, price, proof, questions, reviews, workbookIsbn } from '@/lib/content'
 import { workbookPages } from '@/lib/workbook-pages'
 import { settings } from '@/lib/config'
 import { checkoutConfiguration } from '@/lib/payments'
@@ -202,7 +202,15 @@ export default function Home() {
       <Reveal id="author" className="section author-section">
         <div className="shell split author-grid">
           <h2>Created by a Young Author &amp; Student Entrepreneur</h2>
-          <div className="author-art" aria-hidden><BookOpen size={112} strokeWidth={1.2} /><PencilLine size={65} strokeWidth={1.25} /></div>
+          <div className="author-art" data-author-art aria-hidden>
+            <BookOpen className="author-book" size={112} strokeWidth={1.2} />
+            <div className="author-writing">
+              <Pencil className="author-pencil" size={65} strokeWidth={1.25} />
+              <svg className="author-stroke" width={65} height={65} viewBox="0 0 65 65" fill="none">
+                <path d="M6.5 59Q9 56 11.5 57.5T16 56T20.5 53.5" pathLength={1} stroke="currentColor" strokeWidth={1.2} strokeLinecap="round" />
+              </svg>
+            </div>
+          </div>
           <div className="author-copy">
             <p>In Class 10, Fatima noticed something in her classroom. Many students knew their answers, but messy handwriting kept them from being understood.</p>
             <p>She asked: <em>why should a child&apos;s knowledge go unnoticed because of poor handwriting?</em> Clear writing helps children shine in school and in their careers ahead.</p>
@@ -220,9 +228,17 @@ export default function Home() {
       </Reveal>
 
       <section id="final-buy" className="section final-section"><div className="shell final-grid">
-        <div><h2>30 days from now, Page 99 could tell a different story.</h2><p>Start your child’s cursive practice today. ₹{price}, including shipping and a free pencil.</p></div>
-        <div className="final-book"><Book /></div>
+        <div className="final-copy"><h2>30 days from now, Page 99 could tell a different story.</h2><p>Start your child’s cursive practice today. ₹{price}, including shipping and a free pencil.</p></div>
         <div className="final-action"><BuyButton placement="final" ready={ready} /><p className="payment-note"><LockKeyhole size={14} aria-hidden /> Secure payment by Razorpay.</p></div>
+        <div className="final-art" data-stagger-art>
+          <div className="final-book"><Book /></div>
+          <div className="final-certificate">
+            <button type="button" className="final-certificate-preview" data-dialog="copyright-certificate" aria-controls="copyright-certificate" aria-haspopup="dialog" aria-label="Enlarge copyright certificate">
+              <ResponsiveImage {...copyrightCertificate} sizes="(min-width: 1054px) 110px, (min-width: 768px) 11vw, 83px" />
+              <span className="final-certificate-zoom" aria-hidden><ZoomIn size={14} strokeWidth={1.8} /></span>
+            </button>
+          </div>
+        </div>
       </div></section>
     </main>
 
