@@ -179,7 +179,12 @@ export default function Home() {
         <div className="shell split review-grid"><div className="section-intro"><h2>What parents say</h2>
           {config.googleReviews && config.googleRating && config.googleReviewCount && <p>{config.googleRating} on Google ({config.googleReviewCount} reviews)</p>}
         </div>
-          <Carousel label="Parent reviews" className="review-carousel">{reviews.map((review) => <figure key={review.src} className="review-note"><ResponsiveImage src={review.src} alt={review.alt} width={review.width} height={review.height} sizes="(min-width: 768px) 433px, 80vw" /><figcaption>Parent, via WhatsApp</figcaption></figure>)}</Carousel>
+          <Carousel label="Parent reviews" className="review-carousel">{reviews.map((review, index) =>
+            <figure key={review.src} className="review-note">
+              <ZoomImage image={review} fit="contain" dialog="review-preview" label={`Enlarge WhatsApp review ${index + 1}`} sizes="(min-width: 1024px) 512px, (min-width: 768px) 52vw, 82vw" />
+              <figcaption>Parent, via WhatsApp</figcaption>
+            </figure>
+          )}</Carousel>
           <div className="review-action">{config.googleReviews && <p><a className="text-link" href={config.googleReviews}>See all reviews on Google</a></p>}<BuyButton placement="reviews" ready={ready} /></div>
         </div>
       </Reveal>
@@ -223,7 +228,6 @@ export default function Home() {
       <Reveal id="faq" className="section paper">
         <div className="shell faq-shell"><div className="section-intro centered"><h2>Questions parents ask</h2></div>
           {questions(config.dailyPractice, config.contents, Boolean(config.videoId)).map(([question, answer], index) => <details key={question} name="workbook-faq" open={index === 0}><summary>{question}<span aria-hidden /></summary><div className="answer"><p>{answer}</p></div></details>)}
-          <div className="section-action centered"><BuyButton placement="faq" ready={ready} /></div>
         </div>
       </Reveal>
 

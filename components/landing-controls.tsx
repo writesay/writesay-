@@ -25,6 +25,9 @@ export function LandingDialogs({ whatsapp }: { whatsapp?: string }) {
     <Dialog id="workbook-preview" name="Workbook preview" className="lightbox">
       <div data-full-image />
     </Dialog>
+    <Dialog id="review-preview" name="WhatsApp review preview" className="lightbox review-lightbox">
+      <div data-full-image />
+    </Dialog>
     <Dialog id="copyright-certificate" name="Copyright Certificate">
       <FileBadge className="mb-3 text-[var(--green)]" size={30} strokeWidth={1.55} aria-hidden />
       <h2>Copyright Certificate</h2>
@@ -60,8 +63,8 @@ export function Announcement() {
   </div>
 }
 
-export function ZoomImage({ image, preview = false, fit = 'cover', sizes = '(min-width: 1024px) 405px, (min-width: 768px) 40vw, calc(90vw - 24px)' }: { image: SiteImage; preview?: boolean; fit?: 'cover' | 'contain'; sizes?: string }) {
-  return <button type="button" className={`zoom-tile zoom-${fit}`} aria-label={`Zoom ${image.alt}`} data-zoom={image.zoom || image.src} data-dialog="workbook-preview" aria-haspopup="dialog">
+export function ZoomImage({ image, preview = false, fit = 'cover', sizes = '(min-width: 1024px) 405px, (min-width: 768px) 40vw, calc(90vw - 24px)', dialog = 'workbook-preview', label }: { image: SiteImage; preview?: boolean; fit?: 'cover' | 'contain'; sizes?: string; dialog?: 'workbook-preview' | 'review-preview'; label?: string }) {
+  return <button type="button" className={`zoom-tile zoom-${fit}`} aria-label={label ?? `Zoom ${image.alt}`} data-zoom={image.zoom || image.src} data-dialog={dialog} aria-haspopup="dialog">
     <ResponsiveImage src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={sizes} preview={preview} />
     <span className="zoom-icon" aria-hidden><ZoomIn size={19} /></span>
   </button>

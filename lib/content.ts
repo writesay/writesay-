@@ -35,8 +35,14 @@ export const proof = [
 ] satisfies SiteImage[]
 
 export const reviews = [
-  { src: '/images/parent-review-1.webp', width: 433, height: 180, alt: 'A parent shares that their children enjoy the workbook, practise with it, and have shown improvement.' },
-  { src: '/images/parent-review-2.webp', width: 131, height: 21, alt: 'A parent shares that they had a good experience with the workbook.' },
+  {
+    src: '/images/parent-review-1-redacted.webp', width: 512, height: 220,
+    alt: 'Yes book is absolutely fantastic. Kids just love it. They are practicing it also. And yes there is significant improvement in their Handwriting skills. Thank you very much.',
+  },
+  {
+    src: '/images/parent-review-2-redacted.webp', width: 512, height: 220,
+    alt: "it's good experience mam.due to this book every student will become prompt theirs good handwriting.",
+  },
 ] satisfies SiteImage[]
 
 export const policyNames = ['Shipping Policy', 'Refund & Replacement', 'Privacy Policy', 'Terms of Use'] as const
