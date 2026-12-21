@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, FileBadge, LockKeyhole, Play, X, ZoomIn } from '
 import { copyrightCertificate, copyrightRegistration, cover, discount, email, originalPrice, policyNames, price, workbookIsbn, type PolicyName, type SiteImage } from '@/lib/content'
 import { BuyButton } from './purchase-button'
 import { ResponsiveImage } from './responsive-image'
+import previewStyles from './workbook-gallery.module.css'
 
 function Dialog({ id, name, children, className = '' }: { id: string; name: string; children?: ReactNode; className?: string }) {
   return <dialog id={id} className={`modal ${className}`} aria-label={name}>
@@ -28,6 +29,18 @@ export function LandingDialogs({ whatsapp }: { whatsapp?: string }) {
     <Dialog id="review-preview" name="WhatsApp review preview" className="lightbox review-lightbox">
       <div data-full-image />
     </Dialog>
+    <dialog id="author-certificate-lightbox" className={previewStyles.preview} aria-labelledby="author-certificate-title">
+      <div className={previewStyles.previewHeader}>
+        <h2 id="author-certificate-title" data-workbook-title>Copyright Certificate</h2>
+        <button type="button" className="icon-button" data-workbook-close aria-label="Close certificate preview"><X size={22} aria-hidden /></button>
+      </div>
+      <div className={previewStyles.previewStage} data-workbook-stage>
+        {/* The permanently redacted full-size image loads when the preview opens. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className={previewStyles.previewImage} data-workbook-large alt="" draggable={false} />
+      </div>
+      <span data-workbook-count hidden />
+    </dialog>
     <Dialog id="copyright-certificate" name="Copyright Certificate">
       <FileBadge className="mb-3 text-[var(--green)]" size={30} strokeWidth={1.55} aria-hidden />
       <h2>Copyright Certificate</h2>
@@ -52,7 +65,7 @@ export function StickyBuy({ ready }: { ready: boolean }) {
 }
 
 export function Announcement() {
-  const message = `LAUNCH OFFER ₹${price} (MRP ₹${originalPrice}) • SAVE ${discount}% • FREE PENCIL • SHIPPING INCLUDED`
+  const message = `LAUNCH OFFER ₹${price} (MRP ₹${originalPrice}) • SAVE ${discount}% • FREE MECHANICAL PENCIL • SHIPPING INCLUDED`
   return <div className="announcement">
     <span className="sr-only">{message}</span>
     <span className="announcement-track" aria-hidden="true">

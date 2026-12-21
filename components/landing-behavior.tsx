@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { track } from '@/lib/analytics'
 import { currency, price } from '@/lib/content'
+import { connectWorkbookPreview } from './workbook-preview'
 
 const orderValue = { value: price, currency }
 
@@ -57,6 +58,13 @@ export function LandingBehavior() {
     const controller = new AbortController()
     const { signal } = controller
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+    const certificate = document.querySelector<HTMLAnchorElement>('[data-author-certificate]')!
+    const certificateDialog = document.querySelector<HTMLDialogElement>('#author-certificate-lightbox')!
+    const certificatePreview = connectWorkbookPreview(certificateDialog, [certificate], reducedMotion, signal, () => {})
+    certificate.addEventListener('click', (event) => {
+      event.preventDefault()
+      certificatePreview.open(0)
+    }, { signal })
 
     if (!measured.current) {
       measured.current = true

@@ -18,7 +18,7 @@ const nunito = localFont({
 })
 
 const title = 'WritEasy Cursive Handwriting Workbook | 30-Day Practice for Class 2 to 8'
-const description = `A 30-day cursive handwriting workbook for school kids. Compare Page 1 and Page 99 and see the difference. ₹${price}, including shipping and a free pencil.`
+const description = `A 30-day cursive handwriting workbook for school kids. Compare Page 1 and Page 99 and see the difference. ₹${price}, including shipping and a free mechanical pencil.`
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://writeasybook.com'),

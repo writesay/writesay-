@@ -20,7 +20,7 @@ export default async function ThankYou({ searchParams }: { searchParams: Promise
       <CircleCheck className="mt-5 text-[var(--green)]" size={46} aria-hidden />
       <h1>Thank you! Your order is confirmed.</h1>
       <p>We have received your payment. We will dispatch your WritEasy workbook soon and send tracking details to your WhatsApp number.</p>
-      <ol><li>We pack your workbook and free pencil.</li><li>Tracking details reach you on WhatsApp.</li><li>Estimated delivery: 5 to 7 working days.</li></ol>
+      <ol><li>We pack your workbook and free mechanical pencil.</li><li>Tracking details reach you on WhatsApp.</li><li>Estimated delivery: 5 to 7 working days.</li></ol>
       <p><strong>Tip:</strong> When the book arrives, write Page 1 first, before any practice. That is your Day 1.</p>
       {whatsapp && <a className="buy-button" href={`${whatsapp}?text=${encodeURIComponent('Hi, I placed an order for the WritEasy workbook')}`}>Message us on WhatsApp</a>}
       <PurchaseEvent eventId={eventId} />

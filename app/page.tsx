@@ -104,7 +104,7 @@ export default function Home() {
                 <div className="book-motion">
                   <Book hero />
                   <div className="pencil-stamp-anchor">
-                    <div className="pencil-stamp"><Gift size={19} strokeWidth={1.6} aria-hidden /><span>FREE<br />PENCIL</span></div>
+                    <div className="pencil-stamp"><Gift size={19} strokeWidth={1.6} aria-hidden /><span>FREE<br />MECHANICAL<br />PENCIL</span></div>
                   </div>
                 </div>
               </div>
@@ -128,7 +128,12 @@ export default function Home() {
         <div className="shell split problem-grid">
           <h2>Sound familiar?</h2>
           <ul className="concerns">{concerns.map(([Icon, text]) => <li key={text}><Icon size={21} strokeWidth={1.6} aria-hidden />{text}</li>)}</ul>
-          <p>WritEasy was started by a school student who saw this in her own classroom. Many classmates knew their answers, but untidy handwriting made them hard to read. She looked for a step by step workbook, could not find one she liked, and built her own.</p>
+          <div className="problem-copy">
+            <p>Does your child’s school diary come home with the remark <em>“Improve Handwriting”</em>? Or are you already worried about your child’s handwriting? You want to help, but don’t know where to start or which workbook to trust. Ordinary practice books offer no clear learning journey.</p>
+            <p><strong className="problem-brand">WritEasy changes that!</strong> A guided handwriting improvement course where you can see the progress yourself, from <strong>Page 1 to Page 99</strong>.</p>
+            <p>No guesswork, no e-book, just a complete physical workbook delivered to your doorstep!</p>
+            <p><strong>Stop worrying and start improving! Give your child the gift of better handwriting with WritEasy, a valuable learning investment that gives your child a skill to carry for a lifetime, all at an affordable price!</strong></p>
+          </div>
           <div className="problem-bridge"><strong>Here is a simple way to check if practice is working: Page 1 and Page 99.</strong><ArrowDown size={21} aria-hidden /></div>
         </div>
       </Reveal>
@@ -207,13 +212,21 @@ export default function Home() {
       <Reveal id="author" className="section author-section">
         <div className="shell split author-grid">
           <h2>Created by a Young Author &amp; Student Entrepreneur</h2>
-          <div className="author-art" data-author-art aria-hidden>
-            <BookOpen className="author-book" size={112} strokeWidth={1.2} />
-            <div className="author-writing">
-              <Pencil className="author-pencil" size={65} strokeWidth={1.25} />
-              <svg className="author-stroke" width={65} height={65} viewBox="0 0 65 65" fill="none">
-                <path d="M6.5 59Q9 56 11.5 57.5T16 56T20.5 53.5" pathLength={1} stroke="currentColor" strokeWidth={1.2} strokeLinecap="round" />
-              </svg>
+          <div className="author-visual">
+            <div className="author-certificate" data-stagger-art>
+              <a href={copyrightCertificate.src} className="author-certificate-preview" data-author-certificate aria-controls="author-certificate-lightbox" aria-haspopup="dialog" aria-label="Enlarge founder’s copyright certificate">
+                <ResponsiveImage {...copyrightCertificate} sizes="(min-width: 1100px) 245px, (min-width: 768px) 24vw, 210px" />
+                <span className="author-certificate-zoom" aria-hidden><ZoomIn size={17} strokeWidth={1.8} /></span>
+              </a>
+            </div>
+            <div className="author-art" data-author-art aria-hidden>
+              <BookOpen className="author-book" size={112} strokeWidth={1.2} />
+              <div className="author-writing">
+                <Pencil className="author-pencil" size={65} strokeWidth={1.25} />
+                <svg className="author-stroke" width={65} height={65} viewBox="0 0 65 65" fill="none">
+                  <path d="M6.5 59Q9 56 11.5 57.5T16 56T20.5 53.5" pathLength={1} stroke="currentColor" strokeWidth={1.2} strokeLinecap="round" />
+                </svg>
+              </div>
             </div>
           </div>
           <div className="author-copy">
@@ -232,7 +245,7 @@ export default function Home() {
       </Reveal>
 
       <section id="final-buy" className="section final-section"><div className="shell final-grid">
-        <div className="final-copy"><h2>30 days from now, Page 99 could tell a different story.</h2><p>Start your child’s cursive practice today. ₹{price}, including shipping and a free pencil.</p></div>
+        <div className="final-copy"><h2>30 days from now, Page 99 could tell a different story.</h2><p>Start your child’s cursive practice today. ₹{price}, including shipping and a free mechanical pencil.</p></div>
         <div className="final-action"><BuyButton placement="final" ready={ready} /><p className="payment-note"><LockKeyhole size={14} aria-hidden /> Secure payment by Razorpay.</p></div>
         <div className="final-art" data-stagger-art>
           <div className="final-book"><Book /></div>

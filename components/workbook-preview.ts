@@ -106,7 +106,7 @@ export function connectWorkbookPreview(
 
   dialog.addEventListener('keydown', (event) => {
     if (closeTimer) return
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    if (pages.length > 1 && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
       event.preventDefault()
       show(page + (event.key === 'ArrowRight' ? 1 : -1))
     } else if (['+', '=', '-'].includes(event.key)) {
