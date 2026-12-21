@@ -70,8 +70,8 @@ export type PolicyName = (typeof policyNames)[number]
 
 export function questions(dailyPractice: string, contents: string, hasVideo: boolean) {
   return [
+    ['Cursive handwriting is not compulsory in school, so why should my child learn it?', 'Cursive handwriting is more than just a school requirement. It is a beautiful, flowing style of writing in which letters are connected naturally. Learning this style gives children an opportunity to develop neat, consistent and graceful handwriting while practising better letter formation and writing fluency.', 'Because good handwriting is not just about what your child writes, but also how beautifully they present it!'],
     ['Who is WritEasy for?', 'WritEasy is made for school students from Class 2 to Class 8, and works best from Class 2 to Class 5. Anyone who feels their handwriting needs improving can also practise with it. There is no age bar.'],
-    ['Why learn cursive?', 'Cursive joins letters in one flowing style. With regular practice, many children find their writing becomes smoother, more even and easier to read. It is a skill they use in everyday school writing.'],
     ['How long does it take?', 'WritEasy is designed as a 30-day course. Your child can go faster or slower depending on their level and practice routine. There is no need to rush.'],
     ['How much daily practice is needed?', ['Short, regular sessions work best.', dailyPractice, 'Consistency matters more than speed.'].filter(Boolean).join(' ')],
     ['What is Page 1 vs Page 99?', 'Before starting, your child writes a paragraph on Page 1 in their own handwriting. After 30 days, they write the same paragraph in cursive on Page 99. Put the two pages side by side and see the difference yourself.'],

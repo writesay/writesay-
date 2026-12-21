@@ -240,7 +240,7 @@ export default function Home() {
 
       <Reveal id="faq" className="section paper">
         <div className="shell faq-shell"><div className="section-intro centered"><h2>Questions parents ask</h2></div>
-          {questions(config.dailyPractice, config.contents, Boolean(config.videoId)).map(([question, answer], index) => <details key={question} name="workbook-faq" open={index === 0}><summary>{question}<span aria-hidden /></summary><div className="answer"><p>{answer}</p></div></details>)}
+          {questions(config.dailyPractice, config.contents, Boolean(config.videoId)).map(([question, answer, emphasis], index) => <details key={question} name="workbook-faq" open={index === 0}><summary>{question}<span aria-hidden /></summary><div className="answer"><p>{answer}</p>{emphasis && <p><strong>{emphasis}</strong></p>}</div></details>)}
         </div>
       </Reveal>
 

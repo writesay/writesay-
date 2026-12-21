@@ -405,6 +405,7 @@ em { font-weight: 560; }
 .faq-shell summary span::after { transform: rotate(90deg); transition: transform .19s; }
 .faq-shell details[open] summary span::after { transform: rotate(0); }
 .answer { padding: 0 20px 13px 0; color: var(--muted); }
+.answer p + p { margin-top: 10px; }
 .faq-shell details[open] .answer { animation: enter .23s ease both; }
 
 .final-section { background: url('/images/paper.png'), var(--green); color: #fffaf0; }
@@ -480,6 +481,8 @@ em { font-weight: 560; }
 .lightbox a { display: grid; place-items: center; }
 .lightbox img { width: auto; height: auto; max-height: 85dvh; object-fit: contain; }
 .lightbox .dialog-close { margin: 0 0 -44px; }
+#workbook-preview { width: fit-content; max-width: calc(100% - 22px); }
+#workbook-preview img { max-width: calc(100vw - 40px); }
 .modal.review-lightbox { width: min(calc(100% - 22px), 820px); }
 .review-lightbox .dialog-close { float: none; width: fit-content; margin: 0 0 8px auto; }
 .review-lightbox img { width: auto; max-width: 100%; max-height: calc(85dvh - 54px); }
