@@ -107,6 +107,9 @@ export default function Home() {
                     <div className="pencil-stamp"><Gift size={19} strokeWidth={1.6} aria-hidden /><span>FREE<br />MECHANICAL<br />PENCIL</span></div>
                   </div>
                 </div>
+                <div className="hero-pencil">
+                  <ResponsiveImage src="/images/flair-mark-pencil.webp" width={148} height={562} sizes="(min-width: 768px) 90px, 55px" alt="Flair MARK 0.7 mm mechanical pencil included with the workbook" loading="eager" />
+                </div>
               </div>
               <Flourish />
               <svg className="hero-sparkles" viewBox="0 0 62 66" fill="none" aria-hidden="true"><path d="M24 4v23M12 15h24M47 33v25M35 46h24M7 45v14m-6-7h13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
