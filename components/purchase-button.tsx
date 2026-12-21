@@ -1,8 +1,8 @@
 import { useId } from 'react'
-import { discount, originalPrice, price, savings } from '@/lib/content'
+import { discount, originalPrice, paymentUrl, price, savings } from '@/lib/content'
 
 type BuyButtonProps =
-  | { placement: string; ready: boolean; pulse?: boolean }
+  | { placement: string; pulse?: boolean }
   | { busy: boolean }
 
 export function BuyButton(props: BuyButtonProps) {
@@ -20,12 +20,10 @@ export function BuyButton(props: BuyButtonProps) {
   if ('busy' in props) {
     action = <button type="submit" className={baseClass} disabled={props.busy} aria-busy={props.busy} aria-describedby={description}>{contents}</button>
   } else {
-    const { placement, ready, pulse } = props
+    const { placement, pulse } = props
     const className = pulse ? `${baseClass} buy-pulse` : baseClass
     const id = placement === 'hero' ? 'hero-buy' : undefined
-    action = ready
-      ? <a id={id} className={className} href="/checkout" data-buy={placement} aria-describedby={description}>{contents}</a>
-      : <button id={id} className={className} type="button" data-buy={placement} data-dialog="order-availability" aria-haspopup="dialog" aria-describedby={description}>{contents}</button>
+    action = <a id={id} className={className} href={paymentUrl} target="_blank" rel="noopener noreferrer" data-buy={placement} aria-describedby={description}>{contents}</a>
   }
 
   return <div className="purchase-offer">

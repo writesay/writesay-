@@ -12,7 +12,6 @@ import { WorkbookGallery } from '@/components/workbook-gallery'
 import { careNumber, copyrightCertificate, copyrightRegistration, cover, currency, email, price, proof, questions, reviews, workbookIsbn } from '@/lib/content'
 import { workbookPages } from '@/lib/workbook-pages'
 import { settings } from '@/lib/config'
-import { checkoutConfiguration } from '@/lib/payments'
 
 export const metadata: Metadata = { alternates: { canonical: '/' } }
 
@@ -61,7 +60,6 @@ function Reveal({ id, className, children }: { id: string; className: string; ch
 
 export default function Home() {
   const config = settings()
-  const ready = Boolean(checkoutConfiguration())
   const thumbnail = config.videoThumbnail || (config.videoId ? `https://i.ytimg.com/vi/${config.videoId}/hqdefault.jpg` : undefined)
   const product = {
     '@context': 'https://schema.org',
@@ -74,7 +72,7 @@ export default function Home() {
       url: 'https://writeasybook.com/',
       price,
       priceCurrency: currency,
-      availability: ready ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+      availability: 'https://schema.org/OutOfStock',
       shippingDetails: {
         '@type': 'OfferShippingDetails',
         shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'IN' },
@@ -116,7 +114,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-purchase">
-            <BuyButton placement="hero" ready={ready} pulse />
+            <BuyButton placement="hero" pulse />
             <p className="per-day">{practiceNote}</p>
             <p className="payment-note"><LockKeyhole size={16} aria-hidden /> <span>Free mechanical pencil. Pay securely by UPI, card or net banking.</span></p>
           </div>
@@ -149,7 +147,7 @@ export default function Home() {
             <span className="proof-arrow"><ArrowRight size={28} aria-hidden /><span>30 days<br className="desktop-break" /> of practice</span></span>
             <figure><figcaption>DAY 30 <span>|</span> Page 99</figcaption><ZoomImage image={proof[1]} fit="contain" preview /></figure>
           </div>
-          <div className="section-action centered"><p>Same paragraph. Day 1 and Day 30. Real pages from the workbook. Results vary with regular practice.</p><BuyButton placement="proof" ready={ready} /></div>
+          <div className="section-action centered"><p>Same paragraph. Day 1 and Day 30. Real pages from the workbook. Results vary with regular practice.</p><BuyButton placement="proof" /></div>
         </div>
       </Reveal>
 
@@ -168,12 +166,12 @@ export default function Home() {
         <div className="shell split inside-grid">
           <div className="section-intro"><h2>A look inside the workbook</h2><p>Colourful pages. Clear steps. Basic to advanced.</p></div>
           <WorkbookGallery images={workbookPages} />
-          <div className="inside-details"><ul>{['A4 paperback', '100 practice pages (106 with covers)', 'English', 'Basic to advanced cursive'].map((fact) => <li key={fact}><Check size={16} aria-hidden />{fact}</li>)}</ul>{config.contents && <p>{config.contents}</p>}<BuyButton placement="inside" ready={ready} /></div>
+          <div className="inside-details"><ul>{['A4 paperback', '100 practice pages (106 with covers)', 'English', 'Basic to advanced cursive'].map((fact) => <li key={fact}><Check size={16} aria-hidden />{fact}</li>)}</ul>{config.contents && <p>{config.contents}</p>}<BuyButton placement="inside" /></div>
         </div>
       </Reveal>
 
       {config.videoId && thumbnail && <Reveal id="video" className="section paper"><div className="shell split">
-        <div className="section-intro"><h2>Flip through the whole book</h2><p>Watch a full walkthrough before you decide.</p><BuyButton placement="video" ready={ready} /></div>
+        <div className="section-intro"><h2>Flip through the whole book</h2><p>Watch a full walkthrough before you decide.</p><BuyButton placement="video" /></div>
         <Walkthrough id={config.videoId} thumbnail={thumbnail} />
       </div></Reveal>}
 
@@ -193,7 +191,7 @@ export default function Home() {
               <figcaption>Parent, via WhatsApp</figcaption>
             </figure>
           )}</Carousel>
-          <div className="review-action">{config.googleReviews && <p><a className="text-link" href={config.googleReviews}>See all reviews on Google</a></p>}<BuyButton placement="reviews" ready={ready} /></div>
+          <div className="review-action">{config.googleReviews && <p><a className="text-link" href={config.googleReviews}>See all reviews on Google</a></p>}<BuyButton placement="reviews" /></div>
         </div>
       </Reveal>
 
@@ -204,7 +202,7 @@ export default function Home() {
           <div className="offer-details">
             <ul>{['Workbook (100 practice pages)', 'FREE mechanical pencil', 'Shipping included across India', 'Tracking details on WhatsApp'].map((item) => <li key={item}><Check size={19} aria-hidden />{item}</li>)}</ul>
             {config.offerEndDate && <p className="offer-date">Launch offer ends {config.offerEndDate}</p>}
-            <BuyButton placement="offer" ready={ready} pulse />
+            <BuyButton placement="offer" pulse />
             <p className="per-day">{practiceNote}</p>
             <div className="payment-methods"><CreditCard size={17} aria-hidden /><span>UPI</span><span>Cards</span><span>Net banking</span></div>
             <p className="payment-note">Secure payment by Razorpay. Prepaid orders only.</p>
@@ -249,7 +247,7 @@ export default function Home() {
 
       <section id="final-buy" className="section final-section"><div className="shell final-grid">
         <div className="final-copy"><h2>30 days from now, Page 99 could tell a different story.</h2><p>Start your child’s cursive practice today. ₹{price}, including shipping and a free mechanical pencil.</p></div>
-        <div className="final-action"><BuyButton placement="final" ready={ready} /><p className="payment-note"><LockKeyhole size={14} aria-hidden /> Secure payment by Razorpay.</p></div>
+        <div className="final-action"><BuyButton placement="final" /><p className="payment-note"><LockKeyhole size={14} aria-hidden /> Secure payment by Razorpay.</p></div>
         <div className="final-art" data-stagger-art>
           <div className="final-book"><Book /></div>
           <div className="final-certificate">
@@ -276,8 +274,8 @@ export default function Home() {
         <p className="footer-credit">Designed by <a href="https://www.linkedin.com/in/siri-sandela" target="_blank" rel="noopener noreferrer">Siri Sandela</a>{' & '}<a href="https://www.outliersynapse.com/" target="_blank" rel="noopener noreferrer">Outlier Synapse</a></p>
       </div>
     </div></footer>
-    <StickyBuy ready={ready} />
-    <LandingDialogs whatsapp={config.whatsapp} />
+    <StickyBuy />
+    <LandingDialogs />
     <LandingBehavior />
   </>
 }

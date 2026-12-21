@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, FileBadge, LockKeyhole, Play, X, ZoomIn } from 'lucide-react'
+import { ArrowLeft, ArrowRight, FileBadge, Play, X, ZoomIn } from 'lucide-react'
 import { copyrightCertificate, copyrightRegistration, cover, discount, email, originalPrice, policyNames, price, workbookIsbn, type PolicyName, type SiteImage } from '@/lib/content'
 import { BuyButton } from './purchase-button'
 import { ResponsiveImage } from './responsive-image'
@@ -16,13 +16,8 @@ function Dialog({ id, name, children, className = '' }: { id: string; name: stri
   </dialog>
 }
 
-export function LandingDialogs({ whatsapp }: { whatsapp?: string }) {
+export function LandingDialogs() {
   return <>
-    <Dialog id="order-availability" name="Order availability">
-      <LockKeyhole className="mb-4" size={29} aria-hidden />
-      <h2>Orders open shortly.</h2>
-      {whatsapp ? <a className="text-link" href={whatsapp}>Message us on WhatsApp.</a> : <p>Questions? <a className="text-link" href={`mailto:${email}`}>{email}</a></p>}
-    </Dialog>
     <Dialog id="workbook-preview" name="Workbook preview" className="lightbox">
       <div data-full-image />
     </Dialog>
@@ -57,10 +52,10 @@ export function LandingDialogs({ whatsapp }: { whatsapp?: string }) {
   </>
 }
 
-export function StickyBuy({ ready }: { ready: boolean }) {
+export function StickyBuy() {
   return <aside id="mobile-purchase" aria-label="Quick purchase" className="sticky-buy" data-visible="false" inert>
     <ResponsiveImage src={cover.thumbnail} width={31} height={43} sizes="31px" fetchPriority="low" alt="" />
-    <BuyButton placement="sticky" ready={ready} />
+    <BuyButton placement="sticky" />
   </aside>
 }
 

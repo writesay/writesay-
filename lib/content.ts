@@ -1,4 +1,5 @@
 export const price = 299
+export const paymentUrl = 'https://rzp.io/rzp/f3o8XMZ'
 export const originalPrice = 485
 export const savings = originalPrice - price
 export const discount = Math.round((savings / originalPrice) * 100)
