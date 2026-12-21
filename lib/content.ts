@@ -36,6 +36,26 @@ export const proof = [
 
 export const reviews = [
   {
+    src: '/images/parent-review-3-redacted.webp', width: 574, height: 476,
+    alt: "Hi! Yes, honestly, I have noticed a really good improvement in my child's handwriting. Earlier, the letters were not properly formed, but now the writing looks much neater and cleaner. My child also enjoys practicing with the workbook. 😊 Really happy with the progress. Thank you! 🙏 ❤️",
+  },
+  {
+    src: '/images/parent-review-4-redacted.webp', width: 575, height: 627,
+    alt: 'The best thing I noticed is the confidence in my child. Earlier, handwriting practice felt like a difficult task, but now my child enjoys it. The handwriting has improved significantly, and there is more consistency in writing. Very happy with this workbook! 😊 👍 ❤️',
+  },
+  {
+    src: '/images/parent-review-5-redacted.webp', width: 915, height: 558,
+    alt: "A wonderful learning resource for kids. I have seen a positive change in my child's handwriting, letter formation, and writing habits. What I appreciate most is that children can practice at their own pace. Thank you for making handwriting improvement so simple and interesting.",
+  },
+  {
+    src: '/images/parent-review-6-redacted.webp', width: 915, height: 540,
+    alt: "I am genuinely satisfied with this workbook. My child's handwriting has become much neater, and the difference between the earlier and current writing is amazing. The step-by-step practice makes learning easier and enjoyable. It's a great initiative for children. 👌🏻",
+  },
+  {
+    src: '/images/parent-review-7-redacted.webp', width: 900, height: 533,
+    alt: 'I really liked the way this workbook is designed. The exercises are simple and easy for children to follow. My child can now write more confidently and neatly. The improvement is clearly visible, and I would definitely recommend this workbook to other parents. Great work 👏🏼👏🏼👏🏼',
+  },
+  {
     src: '/images/parent-review-1-redacted.webp', width: 512, height: 220,
     alt: 'Yes book is absolutely fantastic. Kids just love it. They are practicing it also. And yes there is significant improvement in their Handwriting skills. Thank you very much.',
   },
