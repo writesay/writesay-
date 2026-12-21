@@ -7,20 +7,49 @@ import { connectWorkbookPreview } from './workbook-preview'
 
 const orderValue = { value: price, currency }
 
-function connectCarousel(carousel: HTMLElement, signal: AbortSignal) {
+function connectCarousel(carousel: HTMLElement, reducedMotion: MediaQueryList, signal: AbortSignal) {
   const track = carousel.querySelector<HTMLElement>('.carousel-track')!
   const slides = Array.from(track.children) as HTMLElement[]
   const previous = carousel.querySelector<HTMLButtonElement>('[data-slide="previous"]')!
   const next = carousel.querySelector<HTMLButtonElement>('[data-slide="next"]')!
   const dots = Array.from(carousel.querySelectorAll('.dot-button'))
+  const autoplay = carousel.querySelector<HTMLButtonElement>('[data-carousel-autoplay]')!
+  const preview = document.getElementById('review-preview') as HTMLDialogElement
   let position = 0
   let frame = 0
+  let timer = 0
+  let direction = 1
+  let visible = false
+  let hovered = false
+  let touching = false
+  let paused = false
 
   function move(index: number) {
-    slides[index]?.scrollIntoView({ block: 'nearest', inline: 'start' })
+    const slide = slides[index]
+    if (slide) track.scrollTo({ left: slide.offsetLeft - slides[0].offsetLeft, behavior: reducedMotion.matches ? 'instant' : 'smooth' })
+    schedule()
+  }
+
+  function canAutoplay() {
+    return slides.length > 1 && visible && !hovered && !touching && !paused &&
+      !reducedMotion.matches && !document.hidden && !preview.open &&
+      !carousel.querySelector(':focus-visible')
+  }
+
+  function schedule() {
+    window.clearTimeout(timer)
+    if (!canAutoplay()) return
+    // Give each review a full reading interval after scrolling or interacting.
+    timer = window.setTimeout(() => {
+      if (!canAutoplay()) return
+      if (position === 0) direction = 1
+      if (position === slides.length - 1) direction = -1
+      move(position + direction)
+    }, 8000)
   }
 
   track.addEventListener('scroll', () => {
+    schedule()
     if (frame) return
     frame = requestAnimationFrame(() => {
       frame = 0
@@ -35,7 +64,59 @@ function connectCarousel(carousel: HTMLElement, signal: AbortSignal) {
       next.disabled = position === slides.length - 1
     })
   }, { passive: true, signal })
-  signal.addEventListener('abort', () => cancelAnimationFrame(frame), { once: true })
+
+  carousel.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'touch') {
+      hovered = true
+      schedule()
+    }
+  }, { signal })
+  carousel.addEventListener('pointerleave', (event) => {
+    if (event.pointerType !== 'touch') {
+      hovered = false
+      schedule()
+    }
+  }, { signal })
+  carousel.addEventListener('touchstart', () => {
+    touching = true
+    schedule()
+  }, { passive: true, signal })
+  function finishTouch(event: TouchEvent) {
+    if (!touching || event.touches.length > 0) return
+    touching = false
+    schedule()
+  }
+  document.addEventListener('touchend', finishTouch, { passive: true, signal })
+  document.addEventListener('touchcancel', finishTouch, { passive: true, signal })
+  carousel.addEventListener('focusin', schedule, { signal })
+  carousel.addEventListener('focusout', schedule, { signal })
+  document.addEventListener('visibilitychange', schedule, { signal })
+
+  autoplay.addEventListener('click', () => {
+    paused = !paused
+    autoplay.textContent = paused ? 'Resume autoplay' : 'Pause autoplay'
+    schedule()
+  }, { signal })
+  function updateMotion() {
+    autoplay.hidden = reducedMotion.matches || slides.length < 2
+    schedule()
+  }
+  reducedMotion.addEventListener('change', updateMotion, { signal })
+  updateMotion()
+
+  const visibilityObserver = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    schedule()
+  }, { threshold: 0.35 })
+  visibilityObserver.observe(track)
+  const previewObserver = new MutationObserver(schedule)
+  previewObserver.observe(preview, { attributes: true, attributeFilter: ['open'] })
+  signal.addEventListener('abort', () => {
+    cancelAnimationFrame(frame)
+    window.clearTimeout(timer)
+    visibilityObserver.disconnect()
+    previewObserver.disconnect()
+  }, { once: true })
 
   track.addEventListener('keydown', (event) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
@@ -123,7 +204,7 @@ export function LandingBehavior() {
       }
     }, { signal })
 
-    document.querySelectorAll<HTMLElement>('.carousel').forEach((carousel) => connectCarousel(carousel, signal))
+    document.querySelectorAll<HTMLElement>('.review-carousel').forEach((carousel) => connectCarousel(carousel, reducedMotion, signal))
 
     const hero = document.getElementById('hero-buy')!
     const sticky = document.getElementById('mobile-purchase')!

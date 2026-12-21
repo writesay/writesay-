@@ -93,6 +93,7 @@ export function Carousel({ label, children, className = '' }: { label: string; c
       <div className="carousel-dots">{children.map((_, index) => <button type="button" key={index} className="dot-button" aria-label={`Show item ${index + 1} of ${children.length}`} aria-current={index === 0 ? 'true' : undefined} data-slide={index}><span /></button>)}</div>
       <button className="icon-button" type="button" aria-label={`Next ${label.toLowerCase()}`} data-slide="next" disabled={children.length < 2}><ArrowRight size={18} /></button>
     </div>
+    <button type="button" className="carousel-autoplay text-link" data-carousel-autoplay hidden>Pause autoplay</button>
   </div>
 }
 
