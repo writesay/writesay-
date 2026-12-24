@@ -72,7 +72,7 @@ export default function Home() {
       url: 'https://writeasybook.com/',
       price,
       priceCurrency: currency,
-      availability: 'https://schema.org/OutOfStock',
+      availability: 'https://schema.org/InStock',
       shippingDetails: {
         '@type': 'OfferShippingDetails',
         shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'IN' },

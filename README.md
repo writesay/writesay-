@@ -10,7 +10,7 @@ Set `APPROVED_POLICIES_JSON` to a JSON object keyed by `Shipping Policy`, `Refun
 
 ## Hosted checkout
 
-Purchase buttons open the Razorpay-hosted payment page in a new tab. Update `paymentUrl` in `lib/content.ts` to change the destination. The supplied payment page currently accepts test payments only. When a live-mode link is configured, update the product availability in the landing page. The old `/checkout` URL redirects to the same payment page. The legacy verified-payment flow remains available in the source, and direct visits to `/thank-you` show the unverified status.
+Purchase buttons open the Razorpay-hosted payment page in the same tab. Update `paymentUrl` in `lib/content.ts` to change the destination. The old `/checkout` URL redirects to the same payment page. The legacy verified-payment flow remains available in the source, and direct visits to `/thank-you` show the unverified status.
 
 Set `CHECKOUT_SITE_URL` to the HTTPS production site origin, allowlist it with Razorpay, and enable automatic capture. Set `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in the server environment and generate a distinct `CHECKOUT_SESSION_SECRET` of at least 32 characters. Configure `APPROVED_POLICIES_JSON`, `SELLER_NAME`, `BUSINESS_ADDRESS`, and `WHATSAPP_NUMBER` before setting `CHECKOUT_ENABLED=true`. Rebuild with the approved configuration. Exercise success, cancellation, and failed payment with Razorpay test keys before enabling live payments. If the client chooses a dashboard Payment Page, confirm its return mechanism and adapt the server verifier to that flow.
 

@@ -23,7 +23,7 @@ export function BuyButton(props: BuyButtonProps) {
     const { placement, pulse } = props
     const className = pulse ? `${baseClass} buy-pulse` : baseClass
     const id = placement === 'hero' ? 'hero-buy' : undefined
-    action = <a id={id} className={className} href={paymentUrl} target="_blank" rel="noopener noreferrer" data-buy={placement} aria-describedby={description}>{contents}</a>
+    action = <a id={id} className={className} href={paymentUrl} rel="noreferrer" data-buy={placement} aria-describedby={description}>{contents}</a>
   }
 
   return <div className="purchase-offer">
